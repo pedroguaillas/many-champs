@@ -10,7 +10,7 @@ const SHELL_CACHE = `mc-shell-${VERSION}`;
 const ASSET_CACHE = `mc-assets-${VERSION}`;
 const OFFLINE_URL = '/offline.html';
 
-const SHELL = [OFFLINE_URL, '/icons/icon-192.png', '/manifest.webmanifest'];
+const SHELL = [OFFLINE_URL, '/icons/icon-192.png?v=2', '/manifest.webmanifest'];
 
 self.addEventListener('install', (event) => {
     event.waitUntil(caches.open(SHELL_CACHE).then((cache) => cache.addAll(SHELL)));

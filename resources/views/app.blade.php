@@ -53,9 +53,9 @@
         <!-- PWA -->
         <link rel="manifest" href="/manifest.webmanifest">
         <!-- Favicon MiLiga: SVG nítido en navegadores modernos, ICO 32x32 de respaldo -->
-        <link rel="icon" href="/favicon.ico" sizes="32x32">
-        <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-        <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+        <link rel="icon" href="/favicon.ico?v=2" sizes="32x32">
+        <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+        <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=2">
         <meta name="mobile-web-app-capable" content="yes">
         <meta name="apple-mobile-web-app-capable" content="yes">
         <meta name="apple-mobile-web-app-title" content="MiLiga">

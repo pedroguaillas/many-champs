@@ -9,11 +9,13 @@ RUN composer install \
 
 FROM node:22-alpine AS assets
 WORKDIR /app
-COPY package*.json ./
-RUN npm ci
+# pnpm por corepack, en la versión fijada en package.json ("packageManager")
+RUN corepack enable
+COPY package.json pnpm-lock.yaml ./
+RUN pnpm install --frozen-lockfile
 COPY . .
 COPY --from=vendor /app/vendor ./vendor
-RUN npm run build
+RUN pnpm run build
 
 # Parche fijado: la etiqueta flotante (8.3-fpm-alpine) queda en la cache del servidor y no
 # recibe correcciones. Subir a mano en cada security release de PHP (php.net).

@@ -33,7 +33,7 @@ class HomeTest extends DomainTestCase
         $html = $this->get(route('dashboard'))->assertOk()->getContent();
 
         $this->assertStringContainsString('<link rel="manifest" href="/manifest.webmanifest">', $html);
-        $this->assertStringContainsString('<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">', $html);
+        $this->assertStringContainsString('<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=2">', $html);
         $this->assertStringContainsString('viewport-fit=cover', $html);
         // Nunca bloquear el zoom (accesibilidad)
         $this->assertStringNotContainsString('user-scalable=no', $html);
@@ -42,7 +42,7 @@ class HomeTest extends DomainTestCase
         $manifest = json_decode(file_get_contents(public_path('manifest.webmanifest')), true);
         $this->assertSame('standalone', $manifest['display']);
         foreach ($manifest['icons'] as $icon) {
-            $this->assertFileExists(public_path(ltrim($icon['src'], '/')));
+            $this->assertFileExists(public_path(ltrim(parse_url($icon['src'], PHP_URL_PATH), '/')));
         }
         $this->assertFileExists(public_path('sw.js'));
         $this->assertFileExists(public_path('offline.html'));
