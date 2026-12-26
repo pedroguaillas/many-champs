@@ -15,7 +15,9 @@ COPY . .
 COPY --from=vendor /app/vendor ./vendor
 RUN npm run build
 
-FROM php:8.3-fpm-alpine AS app
+# Parche fijado: la etiqueta flotante (8.3-fpm-alpine) queda en la cache del servidor y no
+# recibe correcciones. Subir a mano en cada security release de PHP (php.net).
+FROM php:8.3.38-fpm-alpine AS app
 RUN apk add --no-cache postgresql-libs libzip icu-libs nginx supervisor \
     && apk add --no-cache --virtual .build-deps $PHPIZE_DEPS postgresql-dev libzip-dev icu-dev \
     && docker-php-ext-configure intl \
