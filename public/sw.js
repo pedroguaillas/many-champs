@@ -1,11 +1,11 @@
 /*
- * Service worker de Many Champs.
+ * Service worker de MiLiga.
  *
  * Alcance deliberado: la app se instala y los archivos estaticos cargan desde cache,
  * pero los DATOS (paginas, marcadores, sanciones) siempre vienen del servidor.
  * Nunca se cachea HTML ni respuestas Inertia: un marcador viejo es peor que "sin conexion".
  */
-const VERSION = 'v1';
+const VERSION = 'v3';
 const SHELL_CACHE = `mc-shell-${VERSION}`;
 const ASSET_CACHE = `mc-assets-${VERSION}`;
 const OFFLINE_URL = '/offline.html';

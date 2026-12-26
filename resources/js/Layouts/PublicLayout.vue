@@ -56,12 +56,19 @@ const tabs = computed(() => [
 
         <footer class="border-t border-white/[0.06] pb-[env(safe-area-inset-bottom)]">
             <div class="max-w-3xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-[12px] text-slate-500">
-                <Link :href="route('home')" class="py-2 hover:text-slate-300 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/40">
-                    Hecho con <span class="font-semibold text-slate-400">Many Champs</span>
+                <Link :href="route('home')" class="py-2 inline-flex items-center gap-2 hover:text-slate-300 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/40">
+                    Hecho con
+                    <img src="/images/brand/miliga-logo-fondo-oscuro.svg" alt="MiLiga" width="48" height="18" class="h-[18px] w-auto" />
                 </Link>
                 <Link :href="route('login')" class="py-2 font-medium text-emerald-400 hover:text-emerald-300 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/40">
                     Soy organizador
                 </Link>
+            </div>
+            <div class="max-w-3xl mx-auto px-4 sm:px-6 pb-4 -mt-2 text-[11px] text-slate-400">
+                Desarrollado por
+                <a href="https://www.facec.ec/?utm_source=miliga&amp;utm_medium=footer&amp;utm_campaign=desarrollado_por"
+                    target="_blank" rel="noopener"
+                    class="font-semibold text-slate-300 hover:text-white hover:underline underline-offset-2 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/40">FACEC</a>
             </div>
         </footer>
     </div>

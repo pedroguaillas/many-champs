@@ -147,14 +147,10 @@ const navGroups = computed(() => {
     >
         <!-- Brand -->
         <div class="flex items-center justify-between px-5 py-5 border-b border-gray-200 dark:border-white/[0.08]">
-            <Link :href="route('dashboard')" class="flex items-center gap-3 group" @click="closeMobile">
-                <div class="w-9 h-9 rounded-lg bg-emerald-500 flex items-center justify-center shadow-lg shadow-emerald-500/20 group-hover:shadow-emerald-500/40 transition-shadow duration-300">
-                    <span class="text-white font-bold text-sm tracking-tighter">5IV</span>
-                </div>
-                <div>
-                    <span class="text-gray-900 dark:text-white font-semibold tracking-tight text-[15px]">Many Champs</span>
-                    <span class="block text-[10px] text-gray-400 dark:text-slate-500 font-medium uppercase tracking-widest">Sport Manager</span>
-                </div>
+            <Link :href="route('dashboard')" class="flex items-center rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/50" aria-label="MiLiga, ir al panel" @click="closeMobile">
+                <!-- El panel cambia de tema: logo claro u oscuro según el fondo -->
+                <img src="/images/brand/miliga-logo-fondo-claro.svg" alt="MiLiga" width="86" height="32" class="h-8 w-auto dark:hidden" />
+                <img src="/images/brand/miliga-logo-fondo-oscuro.svg" alt="MiLiga" width="86" height="32" class="h-8 w-auto hidden dark:block" />
             </Link>
             <button
                 @click="closeMobile"
@@ -211,7 +207,7 @@ const navGroups = computed(() => {
         <div class="px-5 py-4 border-t border-gray-200 dark:border-white/[0.08]">
             <div class="flex items-center gap-2 text-[11px] text-gray-400 dark:text-slate-600">
                 <i class="fa-solid fa-futbol text-emerald-600/50"></i>
-                <span>5IV Sport &copy; {{ new Date().getFullYear() }}</span>
+                <span>MiLiga &copy; {{ new Date().getFullYear() }}</span>
             </div>
         </div>
     </aside>

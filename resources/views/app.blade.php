@@ -5,45 +5,60 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
         <meta name="robots" content="index, follow">
-        <meta name="author" content="5IV SPORT">
+        <meta name="author" content="MiLiga">
+        <meta name="application-name" content="MiLiga">
         <link rel="canonical" href="{{ url()->current() }}" />
 
-        <title inertia>{{ config('app.name', 'Laravel') }}</title>
+        {{-- Con SSR la página trae su propio <title>: el genérico solo va si no lo hay (antes salían dos y el primero era el genérico) --}}
+        @inertiaHead
+        @unless (! empty($__inertiaSsrResponse) && str_contains($__inertiaSsrResponse->head, '<title'))
+        <title inertia>{{ config('app.name', 'MiLiga') }}</title>
+        @endunless
 
         <!-- Default Meta Tags (overridden by Inertia Head per page) -->
-        <meta name="description" content="5IV SPORT — Plataforma de gestión de torneos de fútbol y futsal. Administra categorías, equipos, jugadores, partidos en vivo, estadísticas, tabla de posiciones y goleadores.">
+        <meta name="description" content="MiLiga — Plataforma de gestión de torneos de fútbol y futsal. Administra categorías, equipos, jugadores, partidos en vivo, estadísticas, tabla de posiciones y goleadores.">
         <meta name="keywords" content="gestión torneos fútbol, futsal, campeonato, tabla de posiciones, goleadores, partidos en vivo, administrar torneo, plataforma deportiva">
 
         <!-- Open Graph -->
         <meta property="og:type" content="website">
         <meta property="og:locale" content="es_ES">
-        <meta property="og:site_name" content="5IV SPORT">
+        <meta property="og:site_name" content="MiLiga">
 
-        @if ($og = $page['props']['og'] ?? null)
-        <!-- Vista previa al compartir el enlace (WhatsApp, etc. no ejecutan JavaScript) -->
+        {{-- Vista previa al compartir el enlace: WhatsApp, Facebook, etc. no ejecutan JavaScript,
+             así que todo va desde el servidor. Las páginas públicas mandan su propio título en la prop "og". --}}
+        @php
+            $og = $page['props']['og'] ?? [
+                'title' => 'MiLiga · Gestión de torneos de fútbol y futsal',
+                'description' => 'Partidos en vivo, tabla de posiciones, goleadores y sanciones de tu campeonato. Crea tu torneo gratis.',
+            ];
+        @endphp
         <meta property="og:title" content="{{ $og['title'] }}">
         <meta property="og:description" content="{{ $og['description'] }}">
         <meta property="og:url" content="{{ url()->current() }}">
-        <meta property="og:image" content="{{ url('/icons/icon-512.png') }}">
-        <meta name="twitter:title" content="{{ $og['title'] }}">
-        <meta name="twitter:description" content="{{ $og['description'] }}">
-        @endif
+        <meta property="og:image" content="{{ asset('images/brand/og-miliga.jpg') }}">
+        <meta property="og:image:type" content="image/jpeg">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:image:alt" content="MiLiga · Gestión de torneos de fútbol y futsal">
 
         <!-- Twitter Card -->
         <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:title" content="{{ $og['title'] }}">
+        <meta name="twitter:description" content="{{ $og['description'] }}">
+        <meta name="twitter:image" content="{{ asset('images/brand/og-miliga.jpg') }}">
 
         <!-- Theme Color: la app cambia tema por clase; Header.vue lo sincroniza al cambiar -->
         <meta name="theme-color" content="#020617">
 
         <!-- PWA -->
         <link rel="manifest" href="/manifest.webmanifest">
-        <!-- Favicon: balón con fondo transparente (SVG nítido en navegadores modernos, ICO de respaldo) -->
-        <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+        <!-- Favicon MiLiga: SVG nítido en navegadores modernos, ICO 32x32 de respaldo -->
+        <link rel="icon" href="/favicon.ico" sizes="32x32">
         <link rel="icon" href="/favicon.svg" type="image/svg+xml">
         <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
         <meta name="mobile-web-app-capable" content="yes">
         <meta name="apple-mobile-web-app-capable" content="yes">
-        <meta name="apple-mobile-web-app-title" content="Many Champs">
+        <meta name="apple-mobile-web-app-title" content="MiLiga">
         <!-- App instalada en iOS: oscuro = contenido bajo la barra de estado (el header la pinta con su safe-area) -->
         <!-- Inicio y acceso son oscuros: barra negra con texto claro -->
         <meta name="apple-mobile-web-app-status-bar-style" content="{{ auth()->check() ? 'black-translucent' : 'black' }}">
@@ -72,7 +87,6 @@
         <!-- Scripts -->
         @routes
         @vite(['resources/js/app.js', "resources/js/Pages/{$page['component']}.vue"])
-        @inertiaHead
     </head>
     <body class="font-sans antialiased">
         @inertia

@@ -80,7 +80,7 @@ const solves = [
 const jsonLd = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    "name": "5IV SPORT",
+    "name": "MiLiga",
     "applicationCategory": "SportsApplication",
     "operatingSystem": "Web",
     "description": "Plataforma de gestión de torneos de fútbol y futsal. Administra categorías, equipos, jugadores, partidos en vivo, estadísticas y tabla de posiciones.",
@@ -106,21 +106,10 @@ const focusRing = 'focus:outline-none focus-visible:outline focus-visible:outlin
 
 <template>
     <Head>
-        <title>5IV SPORT — Gestiona tu Campeonato de Fútbol y Futsal</title>
+        <title>MiLiga · Gestión de torneos de fútbol y futsal</title>
         <meta name="description" content="Plataforma de gestión de torneos de fútbol y futsal. Administra categorías, equipos, jugadores, partidos en vivo, goles, tarjetas, tabla de posiciones y goleadores en un solo lugar." />
         <meta name="keywords" content="gestión torneos fútbol, futsal, campeonato, tabla de posiciones, goleadores, partidos en vivo, administrar torneo, plataforma deportiva, organizar campeonato, tarjetas amarillas rojas, inscripciones equipos" />
-
-        <!-- Open Graph -->
-        <meta property="og:title" content="5IV SPORT — Gestiona tu Campeonato de Fútbol y Futsal" />
-        <meta property="og:description" content="Plataforma completa para gestionar torneos de fútbol y futsal: equipos, jugadores, partidos en vivo, estadísticas, posiciones y goleadores." />
-        <meta property="og:type" content="website" />
-        <meta property="og:locale" content="es_ES" />
-        <meta property="og:site_name" content="5IV SPORT" />
-
-        <!-- Twitter Card -->
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="5IV SPORT — Gestiona tu Campeonato de Fútbol y Futsal" />
-        <meta name="twitter:description" content="Plataforma completa para gestionar torneos de fútbol y futsal: equipos, jugadores, partidos en vivo, estadísticas y más." />
+        <!-- og:* y twitter:* los pone app.blade.php desde el servidor (WhatsApp no ejecuta JavaScript) -->
     </Head>
 
     <!-- JSON-LD Structured Data -->
@@ -131,13 +120,7 @@ const focusRing = 'focus:outline-none focus-visible:outline focus-visible:outlin
         <!-- ─── Cabecera ─────────────────────────────────────────── -->
         <header class="border-b border-white/[0.06] pt-[env(safe-area-inset-top)]">
             <nav class="max-w-6xl mx-auto flex items-center justify-between px-4 sm:px-6 h-16" aria-label="Navegación principal">
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-lg bg-emerald-500 flex items-center justify-center text-[13px] font-bold tracking-tight text-white" aria-hidden="true">5IV</div>
-                    <div class="leading-tight">
-                        <p class="text-[15px] font-semibold tracking-tight">Many Champs</p>
-                        <p class="text-[10px] font-semibold tracking-wider text-slate-500">SPORT MANAGER</p>
-                    </div>
-                </div>
+                <img src="/images/brand/miliga-logo-fondo-oscuro.svg" alt="MiLiga" width="86" height="32" class="h-8 w-auto" />
                 <Link :href="route('login')"
                     class="inline-flex items-center min-h-[44px] px-4 rounded-lg text-sm font-semibold text-slate-200 border border-white/[0.1] hover:border-emerald-500/50 hover:text-white active:scale-[0.97] transition duration-150"
                     :class="focusRing">
@@ -158,10 +141,10 @@ const focusRing = 'focus:outline-none focus-visible:outline focus-visible:outlin
                         Anota goles, tarjetas y cambios tocando al jugador. Las posiciones, los goleadores y las sanciones se actualizan solos.
                     </p>
                     <div class="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
-                        <Link :href="route('login')"
+                        <Link :href="route('register')"
                             class="inline-flex items-center justify-center min-h-[48px] px-7 rounded-lg bg-emerald-500 text-base font-bold text-white hover:bg-emerald-400 active:scale-[0.97] transition duration-150"
                             :class="focusRing">
-                            Ingresar
+                            Crea tu torneo gratis
                         </Link>
                         <a href="#como-funciona"
                             class="inline-flex items-center min-h-[44px] text-sm font-medium text-slate-300 underline decoration-slate-600 underline-offset-4 hover:text-white hover:decoration-emerald-400 transition-colors duration-150"
@@ -342,8 +325,17 @@ const focusRing = 'focus:outline-none focus-visible:outline focus-visible:outlin
         <!-- ─── Pie ──────────────────────────────────────────────── -->
         <footer class="border-t border-white/[0.06] pb-[env(safe-area-inset-bottom)]" role="contentinfo">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-1 text-[13px] text-slate-500">
-                <p>Many Champs, por 5IV SPORT</p>
-                <p>Gestión de campeonatos de fútbol y futsal</p>
+                <p class="flex items-center gap-2">
+                    <img src="/images/brand/miliga-logo-fondo-oscuro.svg" alt="MiLiga" width="48" height="18" class="h-[18px] w-auto" />
+                    <span>Gestión de campeonatos de fútbol y futsal</span>
+                </p>
+                <p class="text-xs text-slate-400">
+                    Desarrollado por
+                    <a href="https://www.facec.ec/?utm_source=miliga&amp;utm_medium=footer&amp;utm_campaign=desarrollado_por"
+                        target="_blank" rel="noopener"
+                        class="font-semibold text-slate-300 hover:text-white underline-offset-2 hover:underline transition-colors duration-150 rounded-sm"
+                        :class="focusRing">FACEC</a>
+                </p>
             </div>
         </footer>
 

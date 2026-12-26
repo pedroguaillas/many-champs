@@ -1,4 +1,4 @@
-# Many Champs — Interface Design System
+# MiLiga — Interface Design System
 
 ## Direction
 **Stadium control room** — dark chrome shell with illuminated panel cards. The admin manages tournaments from a professional, dense, focused environment. Like a scoreboard operator's booth during a night match.
@@ -192,7 +192,7 @@ One table for all sizes, no duplicated markup:
 ## Guest pages (welcome, login, password, 2FA)
 - Always dark: `<html class="dark">` for guests (app.blade.php) and `AuthenticationCard` carries its own `dark` class, so field components render dark regardless of the saved theme.
 - `AuthenticationCard` (`title`, `description`, slots `logo`, default, `footer`): slate-950 page with faint centre-circle pitch lines, slate-900 card `max-w-sm`, pitch stripe beside the title, `min-h-[100svh]` + safe areas.
-- Brand: emerald "5IV" square + "Many Champs / SPORT MANAGER" (`AuthenticationCardLogo`, same as Welcome header).
+- Brand: SVG logos in `public/images/brand/` — `miliga-logo-fondo-oscuro.svg` on dark (Welcome, auth, public footer), `miliga-logo-fondo-claro.svg` on light (sidebar light theme; PNG copy for emails), `miliga-icono-app.svg` square icon. Colors: green #22c55e (#16a34a on light), night blue #0f172a, yellow #facc15. Always `alt="MiLiga"`.
 - Copy in Spanish, verbs match the action ("Ingresar", "Enviar enlace", "Guardar contraseña"). Primary button full width on login, 48px+ tall.
 - `PrimaryButton` = `btn-primary`; `Checkbox` and `InputLabel` follow the emerald/slate tokens.
 
@@ -200,7 +200,7 @@ One table for all sizes, no duplicated markup:
 - Routes `/c/{slug}` (championship), `/calendario/{fecha?}`, `/categoria/{id}`, `/partido/{id}`. `{championship}` binds by slug and only resolves `is_public` teams (AppServiceProvider); private = 404.
 - Private by default. The organizer's "Compartir" (`Components/ShareChampionship.vue`, owner only) publishes on first use after a confirm, then shows the link sheet; "Dejar de compartir" closes the pages, slug is kept.
 - Data is a whitelist built in `app/Queries/*` (GameSummaries, MatchSheet, TopScorers, Standings, PublicChampionships). Never expose cédula, phone, birth date, photos, payments, unpaid sanctions or black cards.
-- `Layouts/PublicLayout.vue`: always dark (own `dark` class), `max-w-3xl`, championship name + share in the header, tabs Inicio / Calendario, footer "Hecho con Many Champs".
+- `Layouts/PublicLayout.vue`: always dark (own `dark` class), `max-w-3xl`, championship name + share in the header, tabs Inicio / Calendario, footer "Hecho con MiLiga" + "Desarrollado por FACEC".
 - `Components/Public/GameRow.vue` is the only match row: when/"En vivo"/"Final" on the left, both clubs with kit dot and score, context line below.
 - `Play/Pitch.vue` with `readonly`: tokens are not buttons, no drag, no "Ubicar". Event animations still play.
 - Live match page polls with `router.reload({ only })` every 15 s while not finished and the tab is visible.

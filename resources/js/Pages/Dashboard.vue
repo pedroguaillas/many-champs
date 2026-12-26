@@ -4,6 +4,7 @@
 import AdminLayout from '@/Layouts/AdminLayout.vue';
 import EmptyState from '@/Components/EmptyState.vue';
 import ShareChampionship from '@/Components/ShareChampionship.vue';
+import FacecPromoCard from '@/Components/FacecPromoCard.vue';
 import { isHex } from '@/Shared/teamColors';
 import { Link, usePage } from '@inertiajs/vue3';
 import { computed, onMounted, ref } from 'vue';
@@ -262,6 +263,9 @@ const dot = (color) => isHex(color) ? { backgroundColor: color } : null;
                             <i class="fa-solid fa-chevron-right text-[10px] text-gray-300 dark:text-slate-600" aria-hidden="true"></i>
                         </Link>
                     </nav>
+
+                    <!-- Respaldo FACEC: solo en el panel del organizador, descartable -->
+                    <FacecPromoCard />
                 </div>
             </div>
 
