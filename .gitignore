@@ -19,3 +19,6 @@ yarn-error.log
 /.idea
 /.vscode
 /.pnpm-store
+/backups
+/laravel.log
+/.env.bak-*
